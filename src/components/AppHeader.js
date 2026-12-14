@@ -22,7 +22,7 @@ export default function AppHeader({ navigation }) {
         style={[styles.burger, { backgroundColor: c.headerBtnBg, borderColor: c.headerBtnBorder }]}
         accessibilityLabel={t('menu')}
       >
-        <MenuIcon size={17} color={c.text} />
+        <MenuIcon size={16} color={c.text} />
       </TouchableOpacity>
       <Image source={require('../../assets/golpoverse-option-2-peekaboo-2-app-icon-512.png')} style={styles.logo} />
       <Text style={[styles.brand, { color: c.text }]} numberOfLines={1}>Golpoverse</Text>
@@ -31,7 +31,7 @@ export default function AppHeader({ navigation }) {
         onPress={() => navigation.navigate('Premium')}
         style={[styles.coinPill, { backgroundColor: c.headerBtnBg, borderColor: c.goldBorder }]}
       >
-        <GoldCoin size={20} />
+        <GoldCoin size={18} />
         <Text style={[styles.coins, { color: c.text }]}>{user?.coins ?? 250}</Text>
         <View style={[styles.buy, { backgroundColor: c.goldSoft }]}>
           <Text style={[styles.buyText, { color: c.goldText }]}>{t('buy')}</Text>
@@ -56,27 +56,33 @@ export default function AppHeader({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 18 },
+  // BUG FIX (build #1): the brand truncated to "Golpove…" on a 360dp
+  // phone — burger 32 + logo 28 + 18px brand + wide coin pill did not
+  // fit. Everything is tightened (brand 18→16, buttons 32→30, logo
+  // 28→26, gaps/padding trimmed) so the full word fits; the Peekaboo
+  // logo stays. flexShrink + numberOfLines remain as a safety net for
+  // very narrow screens — no header element is removed.
+  row: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14 },
   burger: {
-    width: 32, height: 32, borderRadius: 16, borderWidth: 1,
+    width: 30, height: 30, borderRadius: 15, borderWidth: 1,
     alignItems: 'center', justifyContent: 'center',
   },
-  logo: { width: 28, height: 28, borderRadius: 10 },
-  brand: { fontSize: 18, fontWeight: '900', flexShrink: 1, minWidth: 0 },
+  logo: { width: 26, height: 26, borderRadius: 9 },
+  brand: { fontSize: 16, fontWeight: '900', flexShrink: 1, minWidth: 0 },
   coinPill: {
-    flexDirection: 'row', alignItems: 'center', gap: 5,
-    borderWidth: 1, borderRadius: 999, paddingVertical: 3, paddingLeft: 5, paddingRight: 4, minHeight: 36,
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    borderWidth: 1, borderRadius: 999, paddingVertical: 3, paddingLeft: 5, paddingRight: 4, minHeight: 34,
   },
-  coins: { fontSize: 13.5, fontWeight: '700' },
-  buy: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 5 },
-  buyText: { fontWeight: '700', fontSize: 11.5 },
+  coins: { fontSize: 13, fontWeight: '700' },
+  buy: { borderRadius: 999, paddingHorizontal: 7, paddingVertical: 4 },
+  buyText: { fontWeight: '700', fontSize: 11 },
   themeBtn: {
-    width: 32, height: 32, borderRadius: 16, borderWidth: 1,
+    width: 30, height: 30, borderRadius: 15, borderWidth: 1,
     alignItems: 'center', justifyContent: 'center',
   },
   avatar: {
-    width: 32, height: 32, borderRadius: 16, borderWidth: 2,
+    width: 30, height: 30, borderRadius: 15, borderWidth: 2,
     backgroundColor: '#1F7A4E', alignItems: 'center', justifyContent: 'center',
   },
-  avatarText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  avatarText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
 });

@@ -6,13 +6,20 @@ import React, { useRef } from 'react';
 import { View, Text, StyleSheet, Pressable, Animated } from 'react-native';
 import { useApp } from '../context/AppContext';
 
-export function Press({ children, onPress, style, disabled }) {
+export function Press({ children, onPress, style, outerStyle, disabled }) {
   const scale = useRef(new Animated.Value(1)).current;
   const pressIn = () => Animated.timing(scale, { toValue: 0.97, duration: 150, useNativeDriver: true }).start();
   const pressOut = () => Animated.timing(scale, { toValue: 1, duration: 150, useNativeDriver: true }).start();
   if (!onPress) return <View style={style}>{children}</View>;
+  // BUG FIX (build #1): the Pressable itself had NO style, so in a ROW
+  // parent (FlatList column wrapper, TabBar, any flex row) it collapsed
+  // to its content width and any flex/width on the inner view was
+  // measured against an auto-width parent — cards came out as narrow
+  // vertical strips and tab labels jammed together. Layout props
+  // (flex / width / margins) MUST live on the Pressable, so pass them
+  // via outerStyle; `style` stays on the Animated.View (visuals only).
   return (
-    <Pressable onPress={onPress} onPressIn={pressIn} onPressOut={pressOut} disabled={disabled}>
+    <Pressable onPress={onPress} onPressIn={pressIn} onPressOut={pressOut} disabled={disabled} style={outerStyle}>
       <Animated.View style={[style, { transform: [{ scale }] }]}>{children}</Animated.View>
     </Pressable>
   );
@@ -31,13 +38,14 @@ export function GlassCard({ children, style, onPress }) {
   return Inner;
 }
 
-export function GlassButton({ title, onPress, style, textStyle, gold = false }) {
+export function GlassButton({ title, onPress, style, outerStyle, textStyle, gold = false }) {
   const { colors: c } = useApp();
   // "Gold" CTA follows the coin style (demo .cta.gold uses the coin
   // buy gradient): tinted coin background, coin rim, deep coin text.
   return (
     <Press
       onPress={onPress}
+      outerStyle={outerStyle}
       style={[
         styles.btn,
         { backgroundColor: gold ? c.coin.soft : c.surfaceStrong, borderColor: gold ? c.coin.rim : c.rim },

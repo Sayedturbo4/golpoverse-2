@@ -191,12 +191,16 @@ export function getColors(theme, coinStyle = 'sage') {
 
 export const FONT_SIZES = { Small: 15, Medium: 18, Large: 21 };
 
-// Reader: demo default is old-book paper (#f7f0de), toggle switches to dark
-// green (#12211a). No separate "Light" reader in the demo.
+// Reader — 3-state page modes, calibrated from the main-chat demo
+// finals (2026-12-14 23:31): Light is a soft warm greenish paper
+// (#e3e8d5, NOT cream), Dark is a softer dark green (#1e3329) with
+// near-white crisp text (#eef4ea, no haze), cream paper (#eadbb6)
+// ONLY in Old Book mode. The reader defaults to the APP theme
+// (Light app -> Light page, Dark app -> Dark page); see ReaderScreen.
 export const READER_THEMES = {
-  'Old Book': { bg: '#F7F0DE', text: '#2C2417', muted: '#7A6A4A' },
-  Dark: { bg: '#12211A', text: '#DBE9DE', muted: '#AEC3B0' },
-  Light: { bg: '#EDE8D8', text: '#1E2A20', muted: '#5A6B5A' },
+  light: { bg: '#E3E8D5', text: '#2B3A2E', muted: '#5A6B5A' },
+  dark: { bg: '#1E3329', text: '#EEF4EA', muted: '#AEC3B0' },
+  oldbook: { bg: '#EADBB6', text: '#372A16', muted: '#7A6A4A' },
 };
 
 export const LANGUAGES = ['English', 'Bengali'];

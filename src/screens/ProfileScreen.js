@@ -125,18 +125,18 @@ export default function ProfileScreen({ navigation }) {
           <GlassButton
             title={t('editProfile')}
             onPress={() => navigation.navigate('EditProfile')}
-            style={{ flex: 1 }}
+            outerStyle={{ flex: 1 }}
           />
           <GlassButton
             title={t('badges')}
             onPress={() => navigation.navigate('Badges')}
-            style={{ flex: 1 }}
+            outerStyle={{ flex: 1 }}
           />
         </View>
 
         <View style={styles.stats}>
           {stats.map((s, i) => (
-            <Press key={i} onPress={s.onPress} style={[styles.stat, { backgroundColor: c.surface, borderColor: c.rim }]}>
+            <Press key={i} onPress={s.onPress} outerStyle={{ flex: 1 }} style={[styles.stat, { backgroundColor: c.surface, borderColor: c.rim }]}>
               {s.icon || <View style={{ height: 24 }} />}
               <Text style={[styles.statValue, { color: c.text }]}>{s.value}</Text>
               <Text style={[styles.statLabel, { color: c.muted }]}>{s.label}</Text>
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   badgeChipText: { fontSize: 12.5, fontWeight: '700' },
   actions: { flexDirection: 'row', gap: 10, paddingHorizontal: 18, marginTop: 16 },
   stats: { flexDirection: 'row', gap: 10, paddingHorizontal: 18, marginTop: 14 },
-  stat: { flex: 1, borderWidth: 1, borderRadius: 18, padding: 13, alignItems: 'center' },
+  stat: { borderWidth: 1, borderRadius: 18, padding: 13, alignItems: 'center' },
   statValue: { fontSize: 17, fontWeight: '800', marginTop: 6 },
   statLabel: { fontSize: 11.5, marginTop: 2 },
   row: {

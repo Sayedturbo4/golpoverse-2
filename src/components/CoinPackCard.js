@@ -13,6 +13,10 @@ export const CoinPackCard = memo(function CoinPackCard({ pack, selected, onPress
   return (
     <Press
       onPress={onPress}
+      // BUG FIX (build #1): flex + margin MUST be on the Pressable (see
+      // Glass.js). 360dp phone: row is 334 wide (wrapper padding 13) so
+      // each column is 167 and the card is 157 — "51 Coins" never wraps.
+      outerStyle={{ flex: 1, margin: 5 }}
       style={[
         styles.card,
         {
@@ -39,13 +43,11 @@ export const CoinPackCard = memo(function CoinPackCard({ pack, selected, onPress
 
 const styles = StyleSheet.create({
   card: {
-    width: '47%',
     borderWidth: 1.5,
     borderRadius: 21,
     paddingVertical: 18,
     paddingHorizontal: 14,
     alignItems: 'center',
-    margin: 5,
     minHeight: 168,
   },
   tag: {

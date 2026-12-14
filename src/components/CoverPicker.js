@@ -58,6 +58,9 @@ export default function CoverPicker({ visible, onClose }) {
                 <Press
                   key={p.key}
                   onPress={() => pickPreset(p.key)}
+                  // Same Pressable-flex fix as the coin packs (see
+                  // Glass.js): the 48% width must be on the Pressable.
+                  outerStyle={{ width: '48%' }}
                   style={[styles.opt, { borderColor: active ? c.packSelBorder : 'transparent' }]}
                 >
                   <Image source={p.source} style={styles.optImg} />
@@ -86,7 +89,7 @@ const styles = StyleSheet.create({
   sub: { fontSize: 13, lineHeight: 19, marginTop: 4 },
   label: { fontSize: 13, fontWeight: '700', marginTop: 16, marginBottom: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 },
-  opt: { width: '48%', borderWidth: 2.5, borderRadius: 17, overflow: 'hidden', marginBottom: 11 },
+  opt: { borderWidth: 2.5, borderRadius: 17, overflow: 'hidden', marginBottom: 11 },
   optImg: { width: '100%', aspectRatio: 16 / 10 },
   optLabel: { fontSize: 12, fontWeight: '700', paddingHorizontal: 8, paddingVertical: 7 },
 });

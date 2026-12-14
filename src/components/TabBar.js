@@ -39,6 +39,10 @@ export default function TabBar({ navigation, active, floating = true }) {
               setLastTab(tab.name);
               navigation.navigate('Main', { screen: tab.name });
             }}
+            // BUG FIX (build #1): flex MUST be on the Pressable (see
+            // Glass.js) — without it the three tabs shrank to content
+            // width and clustered as "HomeLibraryPremium" in the middle.
+            outerStyle={{ flex: 1 }}
             style={[styles.tab, focused && { backgroundColor: c.pillActive }]}
           >
             <tab.Icon size={22} color={focused ? c.text : c.tabInactive} />
@@ -68,6 +72,7 @@ const styles = StyleSheet.create({
     elevation: 8,
     zIndex: 50,
   },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, borderRadius: 999 },
+  // NOTE: no flex here — flex lives on the Pressable via outerStyle.
+  tab: { alignItems: 'center', justifyContent: 'center', paddingVertical: 6, borderRadius: 999 },
   label: { fontSize: 11, fontWeight: '700', marginTop: 1 },
 });

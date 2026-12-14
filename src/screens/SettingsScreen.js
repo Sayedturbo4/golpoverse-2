@@ -134,12 +134,12 @@ export default function SettingsScreen({ navigation }) {
             </View>
           </View>
           <View style={styles.optRow}>
-            <Press onPress={() => pickTheme('dark')} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: theme === 'dark' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
+            <Press onPress={() => pickTheme('dark')} outerStyle={{ flex: 1 }} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: theme === 'dark' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
               <MoonIcon size={17} color={c.text} />
               <Text style={[styles.optText, { color: c.text }]}>{t('darkTheme')}</Text>
               <Text style={[styles.optSub, { color: theme === 'dark' ? c.success : c.faint }]}>{theme === 'dark' ? t('currentLang') : t('darkThemeSub')}</Text>
             </Press>
-            <Press onPress={() => pickTheme('light')} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: theme === 'light' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
+            <Press onPress={() => pickTheme('light')} outerStyle={{ flex: 1 }} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: theme === 'light' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
               <SunIcon size={17} color={c.text} />
               <Text style={[styles.optText, { color: c.text }]}>{t('lightTheme')}</Text>
               <Text style={[styles.optSub, { color: theme === 'light' ? c.success : c.faint }]}>{theme === 'light' ? t('currentLang') : t('lightThemeSub')}</Text>
@@ -157,11 +157,11 @@ export default function SettingsScreen({ navigation }) {
             </View>
           </View>
           <View style={styles.optRow}>
-            <Press onPress={() => pickLang('en')} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: settings.language === 'en' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
+            <Press onPress={() => pickLang('en')} outerStyle={{ flex: 1 }} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: settings.language === 'en' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
               <Text style={[styles.optText, { color: c.text }]}>{t('english')}</Text>
               <Text style={[styles.optSub, { color: settings.language === 'en' ? c.success : c.faint }]}>{settings.language === 'en' ? t('currentLang') : 'English UI'}</Text>
             </Press>
-            <Press onPress={() => pickLang('bn')} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: settings.language === 'bn' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
+            <Press onPress={() => pickLang('bn')} outerStyle={{ flex: 1 }} style={[styles.opt, { backgroundColor: c.inputBg, borderColor: settings.language === 'bn' ? 'rgba(42,154,99,0.8)' : c.rim }]}>
               <Text style={[styles.optText, { color: c.text }]}>{t('bengaliName')}</Text>
               <Text style={[styles.optSub, { color: settings.language === 'bn' ? c.success : c.faint }]}>{settings.language === 'bn' ? t('currentLang') : 'Bangla UI'}</Text>
             </Press>
@@ -182,6 +182,7 @@ export default function SettingsScreen({ navigation }) {
               <Press
                 key={key}
                 onPress={() => pickCoinStyle(key)}
+                outerStyle={{ flex: 1 }}
                 style={[styles.opt, { backgroundColor: c.inputBg, borderColor: coinStyle === key ? 'rgba(42,154,99,0.8)' : c.rim }]}
               >
                 <GoldCoin size={30} variant={key} />
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
   cardSub: { fontSize: 11.5, fontWeight: '500', marginTop: 1 },
   mi: { width: 37, height: 37, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   optRow: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  opt: { flex: 1, borderWidth: 1, borderRadius: 14, padding: 12, alignItems: 'flex-start', gap: 4 },
+  opt: { borderWidth: 1, borderRadius: 14, padding: 12, alignItems: 'flex-start', gap: 4 },
   optText: { fontSize: 14, fontWeight: '700' },
   optSub: { fontSize: 11.5, fontWeight: '500' },
   mrow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, borderBottomWidth: 1 },
