@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0D2B1A",
+        "foregroundImage": "./assets/golpoverse-option-2-peekaboo-2-app-icon-512.png"
+      },
+      "package": "com.golpoverse.app",
+      "permissions": [],
+      "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cc7ee0f5-5240-4f6e-90aa-f668ff9223fa"
+      }
+    },
+    "icon": "./assets/golpoverse-option-2-peekaboo-2-app-icon-512.png",
+    "ios": {
+      "bundleIdentifier": "com.golpoverse.app",
+      "supportsTablet": true
+    },
+    "name": "Golpoverse 2",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-image-picker",
+      "./plugins/withBundleInDebug"
+    ],
+    "scheme": "golpoverse",
+    "slug": "golpoverse-2",
+    "splash": {
+      "backgroundColor": "#0D2B1A",
+      "image": "./assets/golpoverse-option-2-peekaboo-2-app-icon-512.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "1.0.0",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
