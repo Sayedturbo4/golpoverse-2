@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+*.jks
+*.keystore
+!android/app/debug.keystore
+
+# Build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/*.iml
+ios/build/
+ios/Pods/
+
+# Logs & OS
+*.log
+.DS_Store
+
+# Local env (never commit real secrets)
+.env
+.env.local
+google-services.json.PLACEHOLDER
